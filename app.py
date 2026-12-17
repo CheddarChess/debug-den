@@ -35,7 +35,7 @@ app.config["SECRET_KEY"] = os.environ.get(
     "debug-den-local-development-key-change-before-launch"
 )
 
-DATABASE = "debugden.db"
+DATABASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "debugden.db")
 
 login_manager = LoginManager()
 login_manager.init_app(app)
@@ -62,6 +62,10 @@ def create_database():
 
     connection.commit()
     connection.close()
+
+
+# Automatically create the database when the app starts.
+create_database()
 
 
 class User(UserMixin):
@@ -298,5 +302,4 @@ def run_code():
 
 
 if __name__ == "__main__":
-    create_database()
     app.run(debug=True)
