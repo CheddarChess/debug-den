@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | Debug Den</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .profile-container {
+            max-width: 850px;
+            margin: 40px auto;
+        }
+
+        .profile-card {
+            background: #1a2536;
+            border: 1px solid #263449;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .profile-card h2,
+        .profile-card h3 {
+            color: #38bdf8;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+        }
+
+        .stat {
+            background: #121826;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat h2 {
+            font-size: 30px;
+            margin: 10px 0;
+        }
+
+        .progress-track {
+            background: #334155;
+            height: 14px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #38bdf8;
+            height: 100%;
+            width: 0%;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🐛 DEBUG DEN</h1>
+
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('learn') }}">Learn</a>
+        <a href="{{ url_for('playground') }}">Playground</a>
+        <a href="{{ url_for('profile') }}">My Profile</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+<main class="profile-container">
+
+    <section class="profile-card">
+        <h2>👋 Welcome back, {{ user.username }}!</h2>
+        <p>This is your personal coding dashboard.</p>
+    </section>
+
+    <section class="profile-card">
+        <h2>📊 Your Coding Stats</h2>
+
+        <div class="stats">
+
+            <div class="stat">
+                <h3>⭐ Total XP</h3>
+                <h2>{{ user.xp }}</h2>
+            </div>
+
+            <div class="stat">
+                <h3>🏆 Level</h3>
+                <h2>{{ (user.xp // 100) + 1 }}</h2>
+            </div>
+
+            <div class="stat">
+                <h3>🎯 Next Level</h3>
+                <h2>{{ 100 - (user.xp % 100) }} XP</h2>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="profile-card">
+        <h2>📈 Level Progress</h2>
+
+        <p>
+            {{ user.xp % 100 }} / 100 XP toward your next level
+        </p>
+
+        <div class="progress-track">
+            <div
+                class="progress-fill"
+                id="progressBar"
+                data-progress="{{ user.xp % 100 }}">
+            </div>
+        </div>
+    </section>
+
+    <section class="profile-card">
+        <h2>🎖️ Achievement Badges</h2>
+
+        <p>🏅 First Steps — Coming soon</p>
+        <p>🐛 Bug Hunter — Coming soon</p>
+        <p>⚡ Code Machine — Coming soon</p>
+        <p>🧠 Python Pro — Coming soon</p>
+        <p>👑 Debug Den Legend — Coming soon</p>
+    </section>
+
+    <section class="profile-card">
+        <h2>🚀 Ready for more?</h2>
+
+        <p>Keep learning and earn more XP!</p>
+
+        <a href="{{ url_for('learn') }}">
+            <button>Continue Learning</button>
+        </a>
+
+        <a href="{{ url_for('playground') }}">
+            <button>Open Playground</button>
+        </a>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Debug Den | Code smarter.</p>
+</footer>
+
+<script>
+    const progressBar = document.getElementById("progressBar");
+
+    const progress = Number(progressBar.dataset.progress);
+
+    progressBar.style.width = progress + "%";
+</script>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Debug Den</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header>
+        <h1>🐛 DEBUG DEN</h1>
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('learn') }}">Learn</a>
+            <a href="{{ url_for('playground') }}">Playground</a>
+            <a href="{{ url_for('register') }}">Register</a>
+            <a href="{{ url_for('login') }}">Login</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>👋 Welcome Back!</h2>
+            <p>Login to your Debug Den account.</p>
+
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('login') }}">
+                <p>
+                    <input type="text"
+                           name="username"
+                           placeholder="Your username"
+                           required>
+                </p>
+
+                <p>
+                    <input type="password"
+                           name="password"
+                           placeholder="Your password"
+                           required>
+                </p>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p>New to Debug Den?
+                <a href="{{ url_for('register') }}">Create an account</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Debug Den | Code smarter.</p>
+    </footer>
+</body>
+</html>

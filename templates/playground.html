@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Debug Den - Code Playground</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .playground {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 25px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 220px;
+            background: #111827;
+            color: #4ade80;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #38bdf8;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        .run-button {
+            margin: 15px 0;
+        }
+
+        pre {
+            background: #111827;
+            color: #4ade80;
+            padding: 20px;
+            border-radius: 10px;
+            min-height: 60px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🐛 DEBUG DEN</h1>
+        <a href="/">Home</a>
+    </header>
+
+    <main class="playground">
+        <h2>💻 Python Coding Playground</h2>
+        <p>Write your Python code below!</p>
+
+        <textarea id="code">print("Hello from Debug Den!")</textarea>
+
+        <br>
+
+        <button class="run-button" onclick="runCode()">
+            ▶ Run Code
+        </button>
+
+        <h3>Output:</h3>
+        <pre id="output">Your results will appear here...</pre>
+    </main>
+
+    <script>
+        async function runCode() {
+            const code = document.getElementById("code").value;
+            const output = document.getElementById("output");
+
+            output.textContent = "Running...";
+
+            try {
+                const response = await fetch("/run-code", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({code: code})
+                });
+
+                const result = await response.json();
+                output.textContent = result.output;
+            } catch (error) {
+                output.textContent = "Something went wrong!";
+            }
+        }
+    </script>
+
+</body>
+</html>

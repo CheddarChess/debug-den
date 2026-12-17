@@ -1,0 +1,563 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Debug Den Academy</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 30px;
+    background: #151c2c;
+}
+
+header h1 { color: #50e3a4; }
+header a { color: #50e3a4; text-decoration: none; }
+
+.container {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+h2 { color: #50e3a4; }
+
+.dashboard {
+    background: #192b3d;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 35px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.stat {
+    background: #0b1120;
+    padding: 18px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 28px;
+    color: #50e3a4;
+    margin-top: 8px;
+}
+
+.progress-bar {
+    height: 14px;
+    background: #26344d;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+#xp-fill {
+    height: 100%;
+    width: 0%;
+    background: #50e3a4;
+    transition: width 0.3s;
+}
+
+.badges {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+}
+
+.badge-card {
+    text-align: center;
+    background: #0b1120;
+    border: 1px solid #35445d;
+    border-radius: 12px;
+    padding: 18px;
+    opacity: 0.35;
+}
+
+.badge-card.unlocked {
+    opacity: 1;
+    border-color: #50e3a4;
+}
+
+.badge-icon {
+    font-size: 35px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.lessons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.lesson, .quiz {
+    background: #151c2c;
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid #26344d;
+    margin-bottom: 20px;
+}
+
+.lesson h3 { color: #50e3a4; }
+
+a.button, button {
+    display: inline-block;
+    background: #50e3a4;
+    color: #101827;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover, a.button:hover { background: #36c98b; }
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+pre {
+    background: #090e19;
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    color: #50e3a4;
+}
+
+.tip {
+    margin-top: 25px;
+    padding: 24px;
+    background: #192b3d;
+    border-radius: 12px;
+}
+
+.quiz-option {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    background: #202c40;
+    color: white;
+    border: 1px solid #35445d;
+    border-radius: 8px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.quiz-option:disabled { cursor: default; opacity: 0.9; }
+.quiz-option.correct { background: #155c43; }
+.quiz-option.incorrect { background: #713535; }
+
+#feedback { font-weight: bold; }
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #8995a9;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🐛 DEBUG DEN ACADEMY</h1>
+    <p>Learn to code. Solve problems. Level up.</p>
+    <a href="/">← Back to Home</a>
+</header>
+
+<main class="container">
+
+    <section class="dashboard">
+        <h2>🏆 Your Developer Dashboard</h2>
+
+        <div class="stats">
+            <div class="stat">
+                Total XP
+                <strong id="total-xp">0</strong>
+            </div>
+
+            <div class="stat">
+                Developer Level
+                <strong id="level">1</strong>
+            </div>
+
+            <div class="stat">
+                Badges Unlocked
+                <strong id="badge-count">0/5</strong>
+            </div>
+        </div>
+
+        <h3 id="level-name">🐣 Beginner Coder</h3>
+        <p id="xp-message">Earn XP to reach your next level!</p>
+
+        <div class="progress-bar">
+            <div id="xp-fill"></div>
+        </div>
+
+        <h3>🎖️ Your Achievements</h3>
+
+        <div class="badges">
+            <div class="badge-card" id="badge-first">
+                <span class="badge-icon">🐣</span>
+                First Steps
+                <p>Earn your first XP</p>
+            </div>
+
+            <div class="badge-card" id="badge-learner">
+                <span class="badge-icon">📚</span>
+                Quick Learner
+                <p>Earn 50 XP</p>
+            </div>
+
+            <div class="badge-card" id="badge-coder">
+                <span class="badge-icon">💻</span>
+                Code Explorer
+                <p>Earn 100 XP</p>
+            </div>
+
+            <div class="badge-card" id="badge-pro">
+                <span class="badge-icon">🚀</span>
+                Rising Coder
+                <p>Reach level 5</p>
+            </div>
+
+            <div class="badge-card" id="badge-master">
+                <span class="badge-icon">👑</span>
+                Python Master
+                <p>Earn 500 XP</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>🐍 Python Lessons</h2>
+
+        <div class="lessons">
+            <div class="lesson">
+                <h3>Lesson 1: First Code</h3>
+                <p>Learn your first Python command.</p>
+                <a class="button" href="#lesson1">Start</a>
+            </div>
+
+            <div class="lesson">
+                <h3>Lesson 2: Variables</h3>
+                <p>Learn how to store information.</p>
+                <a class="button" href="#lesson2">Start</a>
+            </div>
+
+            <div class="lesson">
+                <h3>Lesson 3: Decisions</h3>
+                <p>Use if statements to make choices.</p>
+                <a class="button" href="#lesson3">Start</a>
+            </div>
+
+            <div class="lesson">
+                <h3>Lesson 4: Loops</h3>
+                <p>Repeat actions automatically.</p>
+                <a class="button" href="#lesson4">Start</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="lesson1" class="tip">
+        <h2>🐍 Lesson 1: Your First Code</h2>
+        <p>Python lets you give instructions to a computer.</p>
+        <pre>print("Hello, World!")</pre>
+        <a class="button" href="/playground">Try the Playground</a>
+    </section>
+
+    <section id="lesson2" class="tip">
+        <h2>📦 Lesson 2: Variables</h2>
+        <pre>name = "Alex"
+age = 15
+
+print(name)
+print(age)</pre>
+    </section>
+
+    <section id="lesson3" class="tip">
+        <h2>🔀 Lesson 3: Decisions</h2>
+        <pre>age = 18
+
+if age >= 18:
+    print("Adult")
+else:
+    print("Minor")</pre>
+    </section>
+
+    <section id="lesson4" class="tip">
+        <h2>🔁 Lesson 4: Loops</h2>
+        <pre>for i in range(5):
+    print("Hello!")</pre>
+    </section>
+
+    <section class="quiz">
+        <h2>🏆 Python Challenge</h2>
+        <p>Earn 10 XP for each correct answer!</p>
+
+        <p id="progress">Question 1 of 5</p>
+
+        <h3 id="question"></h3>
+        <div id="answers"></div>
+        <p id="feedback"></p>
+
+        <button id="next-button" onclick="nextQuestion()" hidden>
+            Next Question →
+        </button>
+
+        <div id="results" hidden>
+            <h2>🎉 Challenge Complete!</h2>
+            <h3 id="final-score"></h3>
+            <button onclick="restartQuiz()">Play Again</button>
+        </div>
+    </section>
+
+</main>
+
+<footer>🐛 DEBUG DEN — Keep learning. Keep debugging.</footer>
+
+<script>
+const questions = [
+    {
+        question: "1. Which command displays text in Python?",
+        answers: ["show()", "print()", "display()", "write()"],
+        correct: 1,
+        explanation: "print() displays text."
+    },
+    {
+        question: "2. What is a variable used for?",
+        answers: ["Store information", "Delete code", "Stop Python", "Create a website"],
+        correct: 0,
+        explanation: "Variables store information."
+    },
+    {
+        question: "3. What does print('Hello') display?",
+        answers: ["Nothing", "print", "Hello", "Error"],
+        correct: 2,
+        explanation: "It displays Hello."
+    },
+    {
+        question: "4. Which keyword makes a decision?",
+        answers: ["repeat", "if", "loop", "choose"],
+        correct: 1,
+        explanation: "if lets Python make decisions."
+    },
+    {
+        question: "5. What does range(3) produce?",
+        answers: ["0, 1, 2", "1, 2, 3", "0, 1, 2, 3", "3 only"],
+        correct: 0,
+        explanation: "range(3) produces 0, 1 and 2."
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+let currentXP = 0;
+
+async function loadXP() {
+    try {
+        const response = await fetch("/get-xp");
+
+        if (!response.ok) {
+            throw new Error("Could not load XP.");
+        }
+
+        const data = await response.json();
+        currentXP = data.xp;
+        updateDashboard();
+    } catch (error) {
+        document.getElementById("xp-message").textContent =
+            "Please log in to view your saved XP.";
+        document.getElementById("total-xp").textContent = "—";
+    }
+}
+
+function updateDashboard() {
+    const xp = currentXP;
+    const level = Math.floor(xp / 100) + 1;
+    const progress = xp % 100;
+
+    document.getElementById("total-xp").textContent = xp;
+    document.getElementById("level").textContent = level;
+
+    document.getElementById("level-name").textContent =
+        level >= 5 ? "👑 Python Master" :
+        level >= 3 ? "🚀 Skilled Coder" :
+        level >= 2 ? "💻 Junior Developer" :
+        "🐣 Beginner Coder";
+
+    document.getElementById("xp-message").textContent =
+        `${100 - progress} XP until your next level!`;
+
+    document.getElementById("xp-fill").style.width = progress + "%";
+
+    const badges = [
+        ["badge-first", xp >= 10],
+        ["badge-learner", xp >= 50],
+        ["badge-coder", xp >= 100],
+        ["badge-pro", level >= 5],
+        ["badge-master", xp >= 500]
+    ];
+
+    let unlocked = 0;
+
+    badges.forEach(([id, earned]) => {
+        document.getElementById(id).classList.toggle("unlocked", earned);
+        if (earned) unlocked++;
+    });
+
+    document.getElementById("badge-count").textContent =
+        `${unlocked}/5`;
+}
+
+async function awardXP() {
+    const response = await fetch("/award-xp", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({})
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+        throw new Error(data.message || "Could not save XP.");
+    }
+
+    currentXP = data.xp;
+    updateDashboard();
+}
+
+function showQuestion() {
+    answered = false;
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("question").textContent = q.question;
+    document.getElementById("progress").textContent =
+        `Question ${currentQuestion + 1} of ${questions.length}`;
+
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("next-button").hidden = true;
+
+    const answers = document.getElementById("answers");
+    answers.innerHTML = "";
+
+    q.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.className = "quiz-option";
+        button.textContent = answer;
+        button.onclick = () => checkAnswer(index, button);
+        answers.appendChild(button);
+    });
+}
+
+async function checkAnswer(index, selectedButton) {
+    if (answered) return;
+
+    answered = true;
+
+    const q = questions[currentQuestion];
+    const buttons = document.querySelectorAll(".quiz-option");
+
+    buttons.forEach(button => button.disabled = true);
+
+    if (index === q.correct) {
+        score++;
+        selectedButton.classList.add("correct");
+
+        document.getElementById("feedback").textContent =
+            "Saving your XP...";
+
+        try {
+            await awardXP();
+
+            document.getElementById("feedback").textContent =
+                "✅ Correct! +10 XP saved to your account! " + q.explanation;
+        } catch (error) {
+            document.getElementById("feedback").textContent =
+                "✅ Correct! But XP could not be saved. " + error.message;
+        }
+
+    } else {
+        selectedButton.classList.add("incorrect");
+        buttons[q.correct].classList.add("correct");
+
+        document.getElementById("feedback").textContent =
+            "❌ Not quite! " + q.explanation;
+    }
+
+    document.getElementById("next-button").hidden = false;
+
+    if (currentQuestion === questions.length - 1) {
+        document.getElementById("next-button").textContent =
+            "See Results →";
+    }
+}
+
+function nextQuestion() {
+    if (!answered) return;
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+        showQuestion();
+    } else {
+        document.getElementById("question").hidden = true;
+        document.getElementById("answers").hidden = true;
+        document.getElementById("feedback").hidden = true;
+        document.getElementById("progress").hidden = true;
+        document.getElementById("next-button").hidden = true;
+
+        document.getElementById("results").hidden = false;
+        document.getElementById("final-score").textContent =
+            `You got ${score} out of ${questions.length} correct!`;
+    }
+}
+
+function restartQuiz() {
+    currentQuestion = 0;
+    score = 0;
+
+    document.getElementById("question").hidden = false;
+    document.getElementById("answers").hidden = false;
+    document.getElementById("feedback").hidden = false;
+    document.getElementById("progress").hidden = false;
+    document.getElementById("results").hidden = true;
+
+    document.getElementById("next-button").textContent =
+        "Next Question →";
+
+    showQuestion();
+}
+
+loadXP();
+showQuestion();
+</script>
+
+</body>
+</html>

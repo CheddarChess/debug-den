@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Den</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>🐛 DEBUG DEN</h1>
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('learn') }}">Learn</a>
+            <a href="{{ url_for('playground') }}">Playground</a>
+
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('profile') }}">My Profile</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('register') }}">Register</a>
+                <a href="{{ url_for('login') }}">Login</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Got bugs? We've got fixes.</h2>
+            <p>Your home for learning, coding and debugging.</p>
+
+            <a href="{{ url_for('learn') }}">
+                <button>Start Learning</button>
+            </a>
+
+            <a href="{{ url_for('playground') }}">
+                <button>Open Code Playground</button>
+            </a>
+        </section>
+
+        <section class="features">
+            <div class="card">
+                <h3>📚 Learn Coding</h3>
+                <p>Learn Python, HTML and more!</p>
+                <a href="{{ url_for('learn') }}">Explore Lessons →</a>
+            </div>
+
+            <div class="card">
+                <h3>🐛 Debug My Code</h3>
+                <p>Write Python and experiment in your own coding playground.</p>
+                <a href="{{ url_for('playground') }}">Start Coding →</a>
+            </div>
+
+            <div class="card">
+                <h3>🏆 Challenges</h3>
+                <p>Test your programming skills and earn XP!</p>
+                <a href="{{ url_for('learn') }}">Try the Quiz →</a>
+            </div>
+
+            <div class="card">
+                <h3>👤 Your Account</h3>
+                {% if current_user.is_authenticated %}
+                    <p>Welcome back, {{ current_user.username }}!</p>
+                    <a href="{{ url_for('profile') }}">View Your Profile →</a>
+                {% else %}
+                    <p>Create an account to get your own Debug Den profile.</p>
+                    <a href="{{ url_for('register') }}">Create Account →</a>
+                    <br><br>
+                    <a href="{{ url_for('login') }}">Already registered? Login</a>
+                {% endif %}
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Debug Den | Code smarter.</p>
+    </footer>
+
+</body>
+</html>
